@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Site</title>
+<style>
+
+</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>بوستات وهمية</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background:#f2f2f2;
+      padding:20px;
+      direction:rtl;
+    }
+    .post {
+      background:white;
+      padding:15px;
+      border-radius:10px;
+      margin-bottom:15px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+    .name { font-weight:bold; color:#333; }
+    .text { margin-top:8px; }
+    .add-box {
+      background:white;
+      padding:15px;
+      border-radius:10px;
+      margin-bottom:20px;
+    }
+    input,button {
+      padding:8px;
+      border-radius:6px;
+      border:1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="add-box">
+    <h3>أكتب بوستك 👇</h3>
+    <input id="myPost" placeholder="اكتب بوست..." style="width:70%">
+    <button onclick="addMyPost()">نشر</button>
+  </div>
+
+  <div id="posts"></div>
+
+<script>
+  // أسماء وهمية 100% مالها وجود
+  const fakeNames = [
+    "خالد س.",
+    "مازن ع.",
+    "تركي م.",
+    "ناصر د.",
+    "عبدالله ر.",
+    "محمد ل."
+  ];
+
+  // بوستات جاهزة وهمية
+  const fakeTexts = [
+    "اليوم الجو رهيييب!",
+    "قاعد اسمع موسيقى ورايق.",
+    "وش احلى لعبة لعبتوها الفترة الأخيرة؟",
+    "احس ودي اسافر مكان بارد.",
+    "قاعد اتعلم برمجة… ممتعة!"
+  ];
+
+  const postsDiv = document.getElementById("posts");
+
+  // ينشئ بوست وهمي
+  function makeFakePost() {
+    const name = fakeNames[Math.floor(Math.random() * fakeNames.length)];
+    const text = fakeTexts[Math.floor(Math.random() * fakeTexts.length)];
+
+    const post = document.createElement("div");
+    post.className = "post";
+    post.innerHTML = `
+      <div class="name">${name}</div>
+      <div class="text">${text}</div>
+    `;
+    postsDiv.prepend(post);
+  }
+
+  // بوست من المستخدم
+  function addMyPost() {
+    const txt = document.getElementById("myPost").value.trim();
+    if (!txt) return;
+
+    const post = document.createElement("div");
+    post.className = "post";
+    post.innerHTML = `
+      <div class="name">أنت</div>
+      <div class="text">${txt}</div>
+    `;
+    postsDiv.prepend(post);
+    document.getElementById("myPost").value = "";
+  }
+
+  // ينشئ بوست وهمي كل 3 ثواني تلقائيًا
+  setInterval(makeFakePost, 3000);
+
+  // أول 3 بوستات عند الفتح
+  makeFakePost();
+  makeFakePost();
+  makeFakePost();
+</script>
+
+</body>
+</html>
+
+
+<script>
+
+</script>
+</body>
+</html>
